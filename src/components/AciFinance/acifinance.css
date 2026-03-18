@@ -1,0 +1,590 @@
+/* ============================================================
+   AciFinance – Shared CSS
+   Import di SidebarFinance.jsx dan AciFinance.jsx
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. CSS Variables (Design Tokens)
+   ---------------------------------------------------------- */
+:root {
+    --af-primary: #198754;
+    --af-primary-dark: #157347;
+    --af-primary-light: #d1fae5;
+    --af-primary-shadow: rgba(25, 135, 84, 0.35);
+
+    --af-text-on-primary: #ffffff;
+    --af-text-muted-on-primary: rgba(255, 255, 255, 0.75);
+
+    --af-danger: #dc3545;
+
+    --af-sidebar-width: 260px;
+    --af-sidebar-collapsed-width: 75px;
+
+    --af-radius-sm: 8px;
+    --af-radius-md: 12px;
+    --af-radius-lg: 16px;
+    --af-radius-pill: 999px;
+
+    --af-transition: 0.25s ease;
+}
+
+/* ----------------------------------------------------------
+   2. Sidebar
+   ---------------------------------------------------------- */
+.af-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--af-primary);
+    transition: width var(--af-transition);
+    box-shadow: 4px 0 20px var(--af-primary-shadow);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1.5px solid var(--af-primary-dark);
+}
+
+.af-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    min-height: 64px;
+    background: rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid var(--af-primary-dark);
+}
+
+.af-sidebar-logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--af-radius-sm);
+    background: rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--af-text-on-primary);
+    font-size: 1rem;
+}
+
+.af-sidebar-brand-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--af-text-on-primary);
+}
+
+.af-sidebar-toggle {
+    background: transparent;
+    border: none;
+    color: var(--af-text-on-primary);
+    font-size: 1rem;
+    opacity: 0.7;
+    width: 26px;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity var(--af-transition);
+}
+
+.af-sidebar-toggle:hover {
+    opacity: 1;
+}
+
+/* ---- Nav menu ---- */
+.af-nav {
+    flex-grow: 1;
+    padding: 12px 0;
+}
+
+.af-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 8px;
+}
+
+.af-menu-item {
+    margin-bottom: 10px;
+    /* <<< jarak antar menu */
+}
+
+.af-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    border-radius: var(--af-radius-md);
+    padding: 10px 12px;
+    color: var(--af-text-on-primary);
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    border-left: 3px solid transparent;
+    transition: background var(--af-transition), border-color var(--af-transition);
+}
+
+.af-menu-link:hover {
+    background: rgba(0, 0, 0, 0.10);
+    color: var(--af-text-on-primary);
+}
+
+.af-menu-link.active {
+    background: rgba(0, 0, 0, 0.14);
+    border-left-color: var(--af-text-on-primary);
+    font-weight: 700;
+}
+
+.af-menu-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.af-menu-label {
+    font-size: 1.05rem;
+}
+
+/* ---- Back to home link ---- */
+.af-menu-back {
+    background: var(--af-danger) !important;
+    border-left-color: var(--af-text-on-primary) !important;
+    font-weight: 700 !important;
+}
+
+.af-menu-back:hover {
+    background: rgba(200, 0, 0, 0.97) !important;
+}
+
+/* ---- Sidebar footer ---- */
+.af-sidebar-footer {
+    border-top: 1px solid var(--af-primary-dark);
+    color: var(--af-text-on-primary);
+    font-size: 0.72rem;
+    opacity: 0.55;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------
+   3. Top Bar (Header Halaman)
+   ---------------------------------------------------------- */
+.af-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--af-primary);
+    border-bottom: 1px solid var(--af-primary-dark);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+}
+
+.af-topbar-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--af-text-on-primary);
+    margin: 0;
+}
+
+.af-topbar-icon {
+    color: var(--af-primary-light);
+    margin-right: 8px;
+}
+
+.af-topbar-subtitle {
+    color: var(--af-text-muted-on-primary);
+    font-size: 0.84rem;
+}
+
+.af-topbar-date {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ----------------------------------------------------------
+   4. Info Cards (Pemasukan / Pengeluaran / Saldo)
+   ---------------------------------------------------------- */
+.af-info-card {
+    border: none;
+    border-radius: var(--af-radius-lg);
+    color: #fff;
+    padding: 20px 24px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.af-info-card-pemasukan {
+    background: #198754;
+}
+
+.af-info-card-pengeluaran {
+    background: #dc3545;
+}
+
+.af-info-card-saldo {
+    background: #0dcaf0;
+}
+
+.af-info-card-label {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+
+.af-info-card-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ----------------------------------------------------------
+   5. Floating Action Button (FAB) – Tambah Transaksi
+   ---------------------------------------------------------- */
+.af-fab {
+    position: fixed;
+    bottom: 32px;
+    right: 0;
+    z-index: 500;
+
+    /* Nempel ke kanan layar, sebagian terlihat seperti ditengah-tengah  */
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 17px 22px 17px;
+    /* gap: 10px;
+    padding: 14px 28px 14px 18px; */
+    /* Padding kiri dikurangi untuk geser ikon ke kiri, padding kanan ditambah agar ujung tombol tidak menempel dekat teks */
+    border-radius: var(--af-radius-pill) 0 0 var(--af-radius-pill);
+    border: none;
+    cursor: pointer;
+
+    background: var(--af-primary);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    box-shadow: -4px 6px 20px var(--af-primary-shadow);
+    transition: all var(--af-transition);
+
+    /* Text disembunyikan sampai dihover. Nilai dikurangi agar lebih masuk ke dalam (ke kanan) */
+    transform: translateX(calc(100% - 54px));
+}
+
+.af-fab:hover {
+    background: var(--af-primary-dark);
+    transform: translateX(0);
+    box-shadow: -6px 10px 28px var(--af-primary-shadow);
+}
+
+.af-fab:active {
+    background: var(--af-primary);
+}
+
+.af-fab-icon {
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.af-fab-text {
+    font-size: 1.15rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--af-transition);
+}
+
+.af-fab:hover .af-fab-text {
+    opacity: 1;
+}
+
+/* ----------------------------------------------------------
+   6. Modal Overlay & Panel
+   ---------------------------------------------------------- */
+.af-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Animasi fade-in */
+    animation: af-fadeIn 0.22s ease;
+}
+
+@keyframes af-fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.af-modal {
+    background: #ffffff;
+    border-radius: var(--af-radius-lg);
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+
+    /* Animasi slide-up */
+    animation: af-slideUp 0.25s ease;
+}
+
+@keyframes af-slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.af-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: var(--af-primary);
+    color: var(--af-text-on-primary);
+}
+
+.af-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.af-modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background var(--af-transition);
+    flex-shrink: 0;
+}
+
+.af-modal-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.af-modal-body {
+    padding: 24px;
+}
+
+/* ----------------------------------------------------------
+   7. Tabel Riwayat Transaksi
+   ---------------------------------------------------------- */
+.af-table-card {
+    border: none;
+    border-radius: var(--af-radius-lg) !important;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.af-table-header {
+    background: #ffffff;
+    font-weight: 700;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 1.15rem;
+    /* Judul tabel */
+}
+
+.af-table-header i {
+    font-size: 1.25rem;
+    /* Ikon judul */
+}
+
+.af-table-header .badge {
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: var(--af-radius-pill);
+    letter-spacing: 0.3px;
+}
+
+.af-nominal-cell {
+    font-family: monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* ----------------------------------------------------------
+   8. Kolom Aksi Tabel
+   ---------------------------------------------------------- */
+
+/* Besar baris tabel (padding atas-bawah lebih lega) */
+.af-table-row td {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+    font-size: 1.05rem;
+    /* Isi tabel */
+}
+
+.af-table-row .badge {
+    font-size: 0.95rem;
+    padding: 6px 12px;
+}
+
+.af-badge-tipe {
+    width: 140px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Grup tombol aksi */
+.af-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tombol aksi dasar */
+.af-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--af-radius-sm);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform var(--af-transition), box-shadow var(--af-transition), background var(--af-transition);
+    position: relative;
+}
+
+.af-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Tombol Edit – kuning */
+.af-action-edit {
+    background: #ffc107;
+    color: #5a3e00;
+}
+
+.af-action-edit:hover {
+    background: #e0a800;
+    color: #3d2900;
+}
+
+/* Tombol Hapus – merah */
+.af-action-delete {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+.af-action-delete:hover {
+    background: #b02a37;
+}
+
+/* Tooltip hover teks dari title attribute (browser native, sudah cukup) */
+
+/* ----------------------------------------------------------
+   9. Modal Edit (Kuning)
+   ---------------------------------------------------------- */
+.af-modal-header-edit {
+    background: #ffc107 !important;
+    color: #3d2900 !important;
+}
+
+.af-modal-close-edit {
+    background: rgba(0, 0, 0, 0.1) !important;
+    color: #3d2900 !important;
+}
+
+.af-modal-close-edit:hover {
+    background: rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Tombol Edit di dalam modal */
+.af-btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--af-radius-sm);
+    background: #ffc107;
+    color: #3d2900;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--af-transition), transform var(--af-transition);
+}
+
+.af-btn-edit:hover {
+    background: #e0a800;
+    transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------------
+   10. Modal Hapus (Merah)
+   ---------------------------------------------------------- */
+.af-modal-header-delete {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.af-modal-body-delete {
+    text-align: center;
+    padding: 32px 28px 28px;
+}
+
+.af-delete-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+/* Tombol Hapus di dalam modal */
+.af-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--af-radius-sm);
+    background: #dc3545;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--af-transition), transform var(--af-transition);
+}
+
+.af-btn-delete:hover {
+    background: #b02a37;
+    transform: translateY(-1px);
+}
+
+/* ----------------------------------------------------------
+   11. Utilities
+   ---------------------------------------------------------- */
+.af-page {
+    min-height: 100vh;
+    background: #f0f4f8;
+}
