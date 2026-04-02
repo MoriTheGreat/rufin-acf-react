@@ -52,7 +52,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
-    min-height: 64px;
+    min-height: 72px;
     background: rgba(0, 0, 0, 0.06);
     border-bottom: 1px solid var(--af-primary-dark);
 }
@@ -587,4 +587,14 @@
 .af-page {
     min-height: 100vh;
     background: #f0f4f8;
+}
+
+/* ----------------------------------------------------------
+   12. Tabel Cel Wrap (Komentar Panjang)
+   ---------------------------------------------------------- */
+.af-cell-wrap {
+    max-width: 250px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-word;
 }

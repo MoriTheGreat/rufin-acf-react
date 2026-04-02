@@ -9,6 +9,7 @@ function SidebarFinance() {
 
     const menuItems = [
         { path: '/', icon: 'bi-bar-chart-fill', label: 'Dashboard' },
+        { path: '/wallet-management', icon: 'bi-wallet-fill', label: 'Wallet' },
     ];
 
     return (
@@ -42,7 +43,8 @@ function SidebarFinance() {
             <nav className="af-nav">
                 <ul className="af-menu-list">
                     {menuItems.map((item) => {
-                        const isActive = location.pathname === item.path;
+                        // Mencegah masalah kalau path '/acifinance' juga harus di-highlight sebagai root dashboard (saat diakses melalui microservice wrapper)
+                        const isActive = location.pathname === item.path || (location.pathname === '/acifinance' && item.path === '/');
                         return (
                             <li key={item.path} className="af-menu-item">
                                 <Link
