@@ -117,8 +117,8 @@ function SumberTujuanManagement({ wallets, setWallets }) {
                                                 <th className="py-3">No. Rekening</th>
                                                 <th className="py-3">Keterangan</th>
                                                 <th className="py-3">Jenis</th>
-                                                <th className="py-3">Tanggal Dibuat</th>
-                                                <th className="py-3">Tanggal Diupdate</th>
+                                                <th className="py-3">Pembuatan</th>
+                                                <th className="py-3">Perubahan</th>
                                                 <th className="py-3">Komentar</th>
                                                 <th className="py-3 text-center" style={{ width: '110px' }}>Aksi</th>
                                             </tr>

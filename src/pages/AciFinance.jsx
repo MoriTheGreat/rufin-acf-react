@@ -82,8 +82,8 @@ function AciFinance({ transaksi, setTransaksi, wallets }) {
             <div className="af-topbar">
                 <div>
                     <h5 className="af-topbar-title">
-                        <i className="bi bi-bar-chart-fill af-topbar-icon"></i>
-                        Dashboard Keuangan
+                        <i className="bi bi-clock-history af-topbar-icon"></i>
+                        Riwayat Semua Transaksi
                     </h5>
                     <small className="af-topbar-subtitle">Kelola pemasukan &amp; pengeluaran Anda</small>
                 </div>
@@ -129,7 +129,7 @@ function AciFinance({ transaksi, setTransaksi, wallets }) {
                     <div className="col-12">
                         <div className="af-table-card card">
                             <div className="af-table-header">
-                                <span><i className="bi bi-clock-history me-2 text-muted"></i>Riwayat Transaksi</span>
+                                <span><i className="bi bi-clock-history me-2 text-muted"></i>Daftar Transaksi</span>
                                 <span className="badge bg-secondary">{transaksi.length} Transaksi</span>
                             </div>
                             <div className="card-body p-0">
@@ -143,15 +143,15 @@ function AciFinance({ transaksi, setTransaksi, wallets }) {
                                                 <th className="py-3">Tujuan</th>
                                                 <th className="px-4 py-3 text-start">Nominal</th>
                                                 <th className="py-3 text-center">Tipe Transaksi</th>
-                                                <th className="py-3">Tanggal Dibuat</th>
-                                                <th className="py-3">Tanggal Diupdate</th>
+                                                <th className="py-3">Pembuatan</th>
+                                                <th className="py-3">Perubahan</th>
                                                 <th className="py-3">Komentar</th>
                                                 <th className="py-3 text-center" style={{ width: '110px' }}>Aksi</th>
 
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {transaksi.map((item, index) => (
+                                            {[...transaksi].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).map((item, index) => (
                                                 <tr key={item.id} className="af-table-row">
                                                     <td className="px-4">{index + 1}</td>
                                                     <td className="fw-semibold">{item.keterangan}</td>

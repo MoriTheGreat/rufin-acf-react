@@ -8,8 +8,10 @@ function SidebarFinance() {
     const location = useLocation();
 
     const menuItems = [
-        { path: '/', icon: 'bi-bar-chart-fill', label: 'Dashboard' },
+        { path: '/', icon: 'bi-clock-history', label: 'Semua Transaksi' },
+        { path: '/current-month', icon: 'bi-calendar2-check-fill', label: 'Bulan Berjalan' },
         { path: '/wallet-management', icon: 'bi-wallet-fill', label: 'Wallet' },
+        { path: '/preferences', icon: 'bi-gear-fill', label: 'Preferensi' },
     ];
 
     return (
