@@ -598,3 +598,309 @@
     word-wrap: break-word;
     word-break: break-word;
 }
+
+/* ----------------------------------------------------------
+   13. Filter Card
+   ---------------------------------------------------------- */
+.af-filter-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: var(--af-radius-lg);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: all var(--af-transition);
+}
+
+.af-filter-card.collapsed {
+    margin-bottom: 0;
+}
+
+.af-filter-card .card-header {
+    background-color: #ffffff;
+    border-top-left-radius: var(--af-radius-lg);
+    border-top-right-radius: var(--af-radius-lg);
+    padding: 16px 24px;
+}
+
+.af-filter-card.collapsed .card-header {
+    border-bottom: none !important;
+    border-bottom-left-radius: var(--af-radius-lg);
+    border-bottom-right-radius: var(--af-radius-lg);
+}
+
+.af-filter-card .card-body {
+    padding: 24px;
+}
+
+/* ----------------------------------------------------------
+   14. Modern Inputs & Buttons
+   ---------------------------------------------------------- */
+.af-input-modern {
+    border-radius: 12px !important;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.af-input-modern:focus {
+    background-color: #ffffff;
+    border-color: var(--af-primary);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15) !important;
+    outline: none;
+}
+
+.af-btn-primary {
+    background-color: var(--af-primary);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.af-btn-primary:hover {
+    background-color: var(--af-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.2);
+    color: #ffffff;
+}
+
+.af-btn-outline {
+    background-color: transparent;
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.af-btn-outline:hover {
+    background-color: #f8f9fa;
+    color: #495057;
+    border-color: #c1c9d0;
+}
+
+/* ----------------------------------------------------------
+   15. React DatePicker Customization
+   ---------------------------------------------------------- */
+.react-datepicker-wrapper {
+    width: 100%;
+}
+
+.react-datepicker {
+    font-family: inherit !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    padding: 12px 10px 0 10px !important; /* Tambahkan padding atas agar rapi */
+    min-width: 17.5rem !important; /* Mencegah calendar menyusut saat mode bulan/tahun */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Memperbaiki container footer untuk tombol Custom */
+.react-datepicker__children-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 0 10px 0 !important;
+}
+
+.af-datepicker-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e9ecef;
+    padding-top: 12px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* Mewarnai hari pada bulan di luar bulan saat ini menjadi abu-abu pudar */
+.react-datepicker__day--outside-month {
+    color: #ced4da !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+}
+
+.react-datepicker__month-container {
+    min-width: 16.5rem !important; 
+}
+
+.react-datepicker__header {
+    background-color: #ffffff !important;
+    border-bottom: none !important;
+    padding-top: 12px !important;
+}
+
+.react-datepicker__current-month {
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    color: #333 !important;
+    margin-bottom: 8px !important;
+}
+
+.react-datepicker__day-name {
+    font-weight: 600 !important;
+    color: #888 !important;
+    width: 2.1rem !important;
+    line-height: 2.1rem !important;
+}
+
+.react-datepicker__day {
+    width: 2.1rem !important;
+    line-height: 2.1rem !important;
+    border-radius: 50% !important;
+    transition: all 0.2s ease !important;
+    font-size: 0.95rem !important;
+}
+
+.react-datepicker__day:hover {
+    background-color: var(--af-primary-light) !important;
+    color: var(--af-primary-dark) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range {
+    background-color: var(--af-primary) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.react-datepicker__day--keyboard-selected:not(.react-datepicker__day--selected) {
+    background-color: transparent !important;
+    color: #333 !important;
+}
+
+/* Penyesuaian Text Bulan dan Tahun */
+.react-datepicker__month-text,
+.react-datepicker__year-text {
+    width: 4.5rem !important; /* Diperlebar sedikit agar nyaman */
+    height: 3.2rem !important; /* Ditinggikan agar total height kalender sejajar dengan date picker (6 baris * 2.1rem) */
+    margin: 0.23rem !important;
+    border-radius: 12px !important;
+    transition: all 0.2s ease !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.react-datepicker__month-text:hover,
+.react-datepicker__year-text:hover {
+    background-color: var(--af-primary-light) !important;
+    color: var(--af-primary-dark) !important;
+}
+
+.react-datepicker__month-text--selected,
+.react-datepicker__year-text--selected {
+    background-color: var(--af-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.2) !important;
+}
+
+.react-datepicker__month-text--keyboard-selected:not(.react-datepicker__month-text--selected),
+.react-datepicker__year-text--keyboard-selected:not(.react-datepicker__year-text--selected) {
+    background-color: transparent !important;
+    color: #333 !important;
+    box-shadow: none !important;
+}
+
+.react-datepicker__month-wrapper {
+    display: flex !important;
+    justify-content: space-evenly !important; /* Disebar secara harmonis */
+    width: 100% !important;
+    margin-bottom: 4px !important;
+}
+
+/* Override native max-width yang menyebabkan tahun jadi 2 kolom memanjang */
+.react-datepicker__year-wrapper {
+    width: 100% !important;
+    max-width: none !important; 
+}
+
+.react-datepicker__year .react-datepicker__year-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Paksa menjadi 3 kolom seperti susunan bulan */
+    gap: 8px !important;
+    justify-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 10px !important;
+}
+
+/* Pastikan elemen teks tahun merespon terhadap Grid */
+.react-datepicker__year .react-datepicker__year-text {
+    width: 100% !important;
+    max-width: 4.5rem !important;
+    margin: 0 !important;
+}
+
+.react-datepicker__navigation {
+    top: 15px !important;
+}
+
+.react-datepicker__navigation-icon::before {
+    border-color: #888 !important;
+}
+
+/* Month & Year Selection Styles */
+.react-datepicker__month-select,
+.react-datepicker__year-select {
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    border: 1px solid #ced4da !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    margin: 0 4px !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    cursor: pointer;
+}
+
+.react-datepicker__header__dropdown {
+    margin: 6px 0 !important;
+}
+
+/* Today Button Styles */
+.react-datepicker__today-button {
+    background: #f8f9fa !important;
+    border-top: 1px solid #e9ecef !important;
+    padding: 10px !important;
+    color: var(--af-primary) !important;
+    font-weight: 700 !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+.af-btn-primary {
+    background-color: var(--af-primary);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.af-btn-primary:hover {
+    background-color: var(--af-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.2);
+    color: #ffffff;
+}
+
+.af-btn-outline {
+    background-color: transparent;
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.af-btn-outline:hover {
+    background-color: #f8f9fa;
+    color: #495057;
+    border-color: #c1c9d0;
+}

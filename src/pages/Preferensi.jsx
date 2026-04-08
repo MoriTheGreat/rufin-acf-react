@@ -35,10 +35,10 @@ function Preferensi({ preferences, setPreferences }) {
                                 <form onSubmit={handleSave}>
                                     <div className="mb-3">
                                         <label htmlFor="tanggalGajian" className="form-label fw-bold">Tanggal Gajian (Tanggal Awal Bulanan)</label>
-                                        <input 
-                                            type="number" 
-                                            className="form-control" 
-                                            id="tanggalGajian" 
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            id="tanggalGajian"
                                             value={tanggal}
                                             onChange={(e) => setTanggal(e.target.value)}
                                             min="1"
@@ -46,7 +46,7 @@ function Preferensi({ preferences, setPreferences }) {
                                             required
                                         />
                                         <div className="form-text">
-                                            Masukkan angka tanggal gajian (misalnya 25). Ini digunakan untuk memfilter daftar transaksi bulan berjalan dari tanggal {tanggal} ke tanggal {tanggal-1} di bulan berikutnya.
+                                            Masukkan angka tanggal gajian (misalnya 25). Efektif di tanggal berikutnya.
                                         </div>
                                     </div>
                                     <button type="submit" className="btn btn-primary fw-bold px-4 py-2" style={{ borderRadius: '8px' }}>Simpan Preferensi</button>
